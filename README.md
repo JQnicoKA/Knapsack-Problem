@@ -103,19 +103,6 @@ est reproductible à partir d'une graine.
 - **La mutation par échange est mauvaise** (2,11 %) : échanger les quantités de
   deux titres de prix différents déséquilibre fortement le budget.
 
-### Et pourquoi pas juste la programmation dynamique ?
-
-Le sac à dos est NP-difficile, mais quand la capacité est un entier raisonnable,
-la programmation dynamique le résout exactement en $O(C \cdot \sum_j b_j)$.
-Sur ces instances, elle est instantanée et sert d'**étalon** pour mesurer
-l'algorithme génétique.
-
-L'intérêt de l'algorithme génétique apparaît dès qu'on sort de ce cadre :
-capacité très grande, contraintes non linéaires (corrélation entre titres, frais
-de transaction, plusieurs dimensions de capacité) ou objectif non additif. Dans
-ces cas, la programmation dynamique ne s'applique plus, alors que l'AG garde la
-même structure : seuls la fitness et la réparation changent.
-
 ## Lancer le projet
 
 ```bash
