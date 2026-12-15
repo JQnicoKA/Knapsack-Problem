@@ -2,8 +2,34 @@
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
-Résolution du **problème du sac à dos borné** par un algorithme génétique écrit
-from scratch en NumPy, appliqué à deux cas :
+## Le problème
+
+Imaginez que vous partiez en randonnée avec un sac qui ne peut pas porter plus
+de 20 kg. Devant vous, une trentaine d'objets, chacun avec un poids et une
+utilité. **Lesquels emporter pour que le sac soit le plus utile possible, sans
+dépasser 20 kg ?** C'est le *problème du sac à dos*, l'un des grands classiques
+de l'optimisation combinatoire.
+
+Il paraît simple, mais le nombre de combinaisons explose : avec 30 objets, il y
+a déjà plus d'un milliard de sacs possibles ($2^{30}$), et avec 100 objets,
+davantage qu'il n'y a d'étoiles dans l'univers observable. Prendre « les objets les plus rentables
+d'abord » ne suffit pas non plus : cette stratégie gloutonne passe souvent à côté
+de la meilleure solution. Le problème est d'ailleurs NP-difficile : on ne connaît
+aucun algorithme capable de le résoudre rapidement dans tous les cas.
+
+La même structure se retrouve dans de nombreux problèmes concrets : choisir des
+projets sous un budget, charger un camion ou un conteneur, allouer du temps de
+calcul… et **constituer un portefeuille d'actions**. Il s'agit alors de décider
+combien de parts acheter de chaque titre pour maximiser le gain espéré, sans
+dépasser son budget et sans mettre plus de 20 % de son argent sur un même titre,
+pour limiter le risque.
+
+## Ce que fait ce projet
+
+Ce projet résout le **problème du sac à dos borné** par un algorithme génétique
+écrit from scratch en NumPy. Cette méthode s'inspire de l'évolution naturelle :
+une population de solutions se croise, mute et se fait sélectionner, génération
+après génération. Elle est appliquée à deux cas :
 
 - **sac à dos 0/1** : choisir des objets (poids, valeur) sans dépasser la capacité du sac ;
 - **portefeuille d'actions** : acheter des parts de titres sous un budget, sans
